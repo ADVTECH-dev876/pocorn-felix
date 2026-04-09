@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Popcorn Felix · Stream Unlimited</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-red: #E50914;
+      --primary-red-dark: #b20710;
+      --bg-dark: #0f0f0f;
+      --bg-darker: #070707;
+      --surface: #1a1a1a;
+      --surface-light: #252525;
+      --text-primary: #ffffff;
+      --text-secondary: #a8a8a8;
+      --gold-accent: #FFD700;
+      --nav-height: 70px;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Martel Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-top: var(--nav-height);
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Netflix-style Navbar */
+    .navbar {
+      background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(15,15,15,0.95) 100%);
+      backdrop-filter: blur(20px);
+      padding: 0.5rem 4%;
+      min-height: var(--nav-height);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--primary-red) 0%, #ff6b6b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .hollywood-logo {
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px rgba(255,215,0,0.5));
+    }
+    
+    .nav-link {
+      color: var(--text-secondary) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin: 0 6px;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-link:hover {
+      color: var(--text-primary) !important;
+    }
+    
+    .nav-link.active {
+      color: var(--text-primary) !important;
+    }
+    
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 1rem;
+      right: 1rem;
+      height: 2px;
+      background: var(--primary-red);
+      border-radius: 2px;
+    }
+    
+    .search-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      width: 260px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-box:focus {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--primary-red);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(229,9,20,0.1);
+    }
+    
+    .search-box::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    .cart-badge {
+      background: var(--primary-red);
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 50px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    
+    /* Hero Section - Netflix style */
+    .hero-featured {
+      height: 85vh;
+      min-height: 600px;
+      background-size: cover;
+      background-position: center 30%;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(77deg, #000 0%, transparent 40%),
+                  linear-gradient(0deg, var(--bg-dark) 0%, transparent 50%);
+    }
+    
+    .hero-info {
+      position: absolute;
+      bottom: 20%;
+      left: 4%;
+      max-width: 600px;
+      z-index: 5;
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+      margin-bottom: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+    
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .btn-play {
+      background: white;
+      color: black;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-play:hover {
+      background: rgba(255,255,255,0.8);
+      transform: scale(1.05);
+    }
+    
+    .btn-more {
+      background: rgba(109,109,110,0.7);
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-more:hover {
+      background: rgba(109,109,110,0.5);
+      transform: scale(1.05);
+    }
+    
+    /* Section Titles */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      padding-left: 0.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: -0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 70%;
+      background: var(--primary-red);
+      border-radius: 4px;
+    }
+    
+    /* Series Row - Netflix horizontal scroll */
+    .series-row {
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .scroll-row {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 1rem 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-red) var(--surface);
+    }
+    
+    .scroll-row::-webkit-scrollbar {
+      height: 4px;
+    }
+    
+    .scroll-row::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: 10px;
+    }
+    
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: var(--primary-red);
+      border-radius: 10px;
+    }
+    
+    .series-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .series-card:hover {
+      transform: scale(1.08);
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(229,9,20,0.3);
+    }
+    
+    .series-poster {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+    
+    .series-card:hover .series-poster {
+      filter: brightness(1.1);
+    }
+    
+    .list-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+    
+    .list-toggle:hover {
+      background: var(--primary-red);
+      transform: scale(1.1);
+    }
+    
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.95));
+      padding: 30px 10px 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      transform: translateY(10px);
+    }
+    
+    .series-card:hover .card-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .watch-trailer-btn, .action-btn {
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 8px 0;
+      border-radius: 4px;
+      width: 100%;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .watch-trailer-btn {
+      background: var(--primary-red);
+    }
+    
+    .watch-trailer-btn:hover {
+      background: var(--primary-red-dark);
+    }
+    
+    .action-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .action-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .action-btn.in-cart {
+      background: #2e7d32;
+      border-color: #4caf50;
+    }
+    
+    .watch-now-btn {
+      background: linear-gradient(135deg, var(--primary-red), #ff6b6b);
+      border: none;
+      font-weight: 700;
+    }
+    
+    .watch-now-btn:hover {
+      background: linear-gradient(135deg, var(--primary-red-dark), #ff5252);
+    }
+    
+    /* Plan Cards */
+    .plan-card {
+      background: linear-gradient(145deg, var(--surface), #111);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-red), var(--gold-accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .plan-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .plan-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-red);
+      box-shadow: 0 20px 40px rgba(229,9,20,0.2);
+    }
+    
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary-red);
+    }
+    
+    .btn-netflix {
+      background: var(--primary-red);
+      color: white;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: none;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .btn-netflix:hover {
+      background: var(--primary-red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(229,9,20,0.3);
+    }
+    
+    /* Landing Page */
+    .landing-page {
+      min-height: 100vh;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0.8) 100%),
+                  url('https://assets.nflxext.com/ffe/siteui/vlv3/9d7c0a2e-5d7e-4b6a-8f7a-7f9c7e0a2e5b/hero-bg.jpg') center/cover;
+      display: flex;
+      flex-direction: column;
+      margin-top: calc(-1 * var(--nav-height));
+      position: relative;
+    }
+    
+    .landing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4%;
+    }
+    
+    .landing-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--primary-red), #ff6b6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .landing-signin {
+      background: var(--primary-red);
+      color: white;
+      font-weight: 700;
+      padding: 0.6rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .landing-signin:hover {
+      background: var(--primary-red-dark);
+      transform: scale(1.05);
+    }
+    
+    .landing-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+    
+    .landing-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+    
+    .landing-hero h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+    
+    .email-signup {
+      display: flex;
+      gap: 8px;
+      max-width: 700px;
+      margin: 1.5rem auto;
+      width: 100%;
+    }
+    
+    .email-signup input {
+      flex: 1;
+      padding: 1.2rem 1.5rem;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      color: white;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .email-signup input:focus {
+      outline: none;
+      border-color: var(--primary-red);
+    }
+    
+    .get-started-btn {
+      background: var(--primary-red);
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .get-started-btn:hover {
+      background: var(--primary-red-dark);
+      transform: scale(1.02);
+    }
+    
+    .landing-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    .time-display {
+      font-family: 'Courier New', monospace;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Trailer Page */
+    .trailer-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    .back-link {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .back-link:hover {
+      color: var(--primary-red);
+      transform: translateX(-5px);
+    }
+    
+    .ratio iframe {
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    
+    .trailer-nav {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .btn-outline-light {
+      border-color: rgba(255,255,255,0.3);
+    }
+    
+    .btn-outline-light:hover {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+    }
+    
+    /* Offcanvas */
+    .offcanvas {
+      background: var(--surface);
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Toast */
+    .toast-custom {
+      background: var(--surface);
+      border-left: 4px solid var(--primary-red);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.5rem; }
+      .series-card { flex: 0 0 150px; }
+      .landing-hero h1 { font-size: 2.2rem; }
+      .email-signup { flex-direction: column; }
+      .navbar-brand { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar" style="display: none;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#home">
+      <span class="hollywood-logo">🎬</span>
+      POPCORN FELIX
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home" data-nav="home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#series" data-nav="series">Series</a></li>
+        <li class="nav-item"><a class="nav-link" href="#movies" data-nav="movies">Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packages" data-nav="packages">Plans</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search titles...">
+        <button class="btn position-relative" id="cartToggle" style="color:white; font-size:1.5rem;">
+          <i class="bi bi-cart3"></i>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="appView" class="container-fluid px-0"></div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header">
+    <h4 class="offcanvas-title"><i class="bi bi-cart-check me-2"></i>Your Cart</h4>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItemsContainer"></div>
+    <hr class="border-secondary">
+    <div class="d-flex justify-content-between fw-bold fs-5 mb-3"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <button id="confirmCheckoutBtn" class="btn-netflix w-100 py-3">Proceed to Checkout</button>
+  </div>
+</div>
+
+<div class="modal fade" id="planConfirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title">🎉 Plan Added!</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">You've selected the <strong id="selectedPlanName"></strong> plan.</p>
+        <p class="text-success"><i class="bi bi-check-circle-fill me-2"></i>Ready to start streaming!</p>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Continue Browsing</button>
+        <button class="btn-netflix" id="goToCartFromModal">View Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function(){
+    "use strict";
+    
+    const STORAGE_AUTH = 'popcornfelix_auth';
+    const STORAGE_CART = 'popcornfelix_cart';
+    const STORAGE_MOVIE_CART = 'popcornfelix_movie_cart';
+    const STORAGE_MYLIST = 'popcornfelix_mylist';
+    
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_AUTH)) || null;
+    let planCart = JSON.parse(localStorage.getItem(STORAGE_CART)) || null;
+    let movieCart = JSON.parse(localStorage.getItem(STORAGE_MOVIE_CART)) || [];
+    let myList = JSON.parse(localStorage.getItem(STORAGE_MYLIST)) || [];
+    let searchTerm = '';
+    
+    const seriesCatalog = [
+      { id: 1, title: "Stranger Things", poster: "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg", trailerId: "b9EkMc79ZSU", price: 149, desc: "When a young boy vanishes, a small town uncovers a mystery involving secret experiments." },
+      { id: 2, title: "The Witcher", poster: "https://image.tmdb.org/t/p/w500/7vjaCdMwSBBXOX7nZrA1PJpN8iE.jpg", trailerId: "ndl1W4ltcmg", price: 199, desc: "Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny." },
+      { id: 3, title: "Money Heist", poster: "https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg", trailerId: "Q59aCUnrFLQ", price: 129, desc: "Eight thieves take hostages and lock themselves in the Royal Mint of Spain." },
+      { id: 4, title: "Squid Game", poster: "https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg", trailerId: "oqxAJKy0ii4", price: 179, desc: "Hundreds of cash-strapped players accept a strange invitation to compete in children's games." },
+      { id: 5, title: "Wednesday", poster: "https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg", trailerId: "Di310WS8zLk", price: 159, desc: "Wednesday Addams attempts to master her emerging psychic ability at Nevermore Academy." },
+      { id: 6, title: "Dark", poster: "https://image.tmdb.org/t/p/w500/6n7WUf2x5uJcxU1fDbK8VgM0YwN.jpg", trailerId: "rrwycJ08PSA", price: 139, desc: "A missing child sets four families on a frantic hunt for answers." },
+      { id: 7, title: "The Crown", poster: "https://image.tmdb.org/t/p/w500/7uUFO2K6N8QjE0T5i5G5vKjVc8B.jpg", trailerId: "JWtnJjn6ng0", price: 169, desc: "Follows the political rivalries and romance of Queen Elizabeth II's reign." },
+      { id: 8, title: "Arcane", poster: "https://image.tmdb.org/t/p/w500/fqldf2t8ztc9xywnXCazcwv1t6R.jpg", trailerId: "fXmAurh012s", price: 189, desc: "The origins of two iconic League champions, set in utopian Piltover and oppressed Zaun." },
+      { id: 9, title: "Bridgerton", poster: "https://image.tmdb.org/t/p/w500/uenfKf7YLN9sY2lQvMZ2vZ7hU4M.jpg", trailerId: "gpv7ayf_tyE", price: 149, desc: "The eight close-knit siblings of the Bridgerton family look for love in London." },
+      { id: 10, title: "The Boys", poster: "https://image.tmdb.org/t/p/w500/8m9cLvM5W8wXk5j8b8c8vJ8n5sM.jpg", trailerId: "Mky4U2s0m9Q", price: 199, desc: "A group of vigilantes set out to take down corrupt superheroes." }
+    ];
+    
+    const plans = [
+      { id: 'basic', name: 'Basic', price: 99, features: ['720p HD', '1 device', 'Cancel anytime'] },
+      { id: 'standard', name: 'Standard', price: 199, features: ['1080p Full HD', '2 devices', 'Cancel anytime'] },
+      { id: 'premium', name: 'Premium', price: 299, features: ['4K Ultra HD + HDR', '4 devices', 'Cancel anytime'] }
+    ];
+    
+    const saveAuth = (u) => { currentUser = u; localStorage.setItem(STORAGE_AUTH, JSON.stringify(u)); };
+    const savePlanCart = (c) => { planCart = c; localStorage.setItem(STORAGE_CART, JSON.stringify(c)); updateCartUI(); };
+    const saveMovieCart = (c) => { movieCart = c; localStorage.setItem(STORAGE_MOVIE_CART, JSON.stringify(c)); };
+    const saveMyList = (l) => { myList = l; localStorage.setItem(STORAGE_MYLIST, JSON.stringify(l)); };
+    
+    function showToast(msg, type = 'success') {
+      const container = document.querySelector('.toast-container');
+      const el = document.createElement('div');
+      el.className = `toast align-items-center text-white toast-custom border-0 show`;
+      el.innerHTML = `<div class="d-flex"><div class="toast-body"><i class="bi bi-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>${msg}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+      container.appendChild(el);
+      new bootstrap.Toast(el, { autohide: true, delay: 3000 }).show();
+      el.addEventListener('hidden.bs.toast', () => el.remove());
+    }
+    
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) badge.textContent = (planCart ? 1 : 0) + movieCart.length || '0';
+      const itemsDiv = document.getElementById('cartItemsContainer'), totalSpan = document.getElementById('cartTotal');
+      if (itemsDiv && totalSpan) {
+        let html = '', total = 0;
+        if (planCart) { 
+          html += `<div class="bg-dark p-3 rounded-3 mb-2"><strong>${planCart.plan} Plan</strong> <span class="float-end">₹${planCart.price}/mo</span></div>`; 
+          total += planCart.price; 
+        }
+        movieCart.forEach(item => { 
+          html += `<div class="bg-dark p-3 rounded-3 mb-2 d-flex justify-content-between"><span><strong>${item.title}</strong></span><span>₹${item.price}</span></div>`; 
+          total += item.price; 
+        });
+        itemsDiv.innerHTML = html || '<p class="text-secondary text-center py-4">Your cart is empty</p>';
+        totalSpan.textContent = `₹${total}`;
+      }
+    }
+    
+    function navigate(hash) { window.location.hash = hash; renderView(); }
+    function requireAuth() { if (!currentUser) { navigate('#login'); return false; } return true; }
+    function isInMovieCart(id) { return movieCart.some(item => item.id === id); }
+    
+    function renderLanding() {
+      document.getElementById('mainNavbar').style.display = 'none';
+      document.body.style.paddingTop = '0';
+      document.getElementById('appView').innerHTML = `
+        <div class="landing-page">
+          <div class="landing-header">
+            <div class="landing-logo"><span>🎬</span> POPCORN FELIX</div>
+            <a href="#" class="landing-signin" id="landingSignInBtn">Sign In</a>
+          </div>
+          <div class="landing-hero text-white">
+            <h1>Unlimited movies, TV shows, and more</h1>
+            <h2>Watch anywhere. Cancel anytime.</h2>
+            <p class="fs-5">Ready to watch? Enter your email to create or restart your membership.</p>
+            <div class="email-signup">
+              <input type="email" id="landingEmail" placeholder="Email address" value="viewer@popcornfelix.com">
+              <button class="get-started-btn" id="landingGetStarted">Get Started <i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="landing-footer">
+            <div class="time-display" id="liveTime"></div>
+          </div>
+        </div>`;
+      
+      function updateTime() { document.getElementById('liveTime').textContent = new Date().toUTCString(); }
+      updateTime(); setInterval(updateTime, 1000);
+      
+      const handleAuth = () => {
+        const email = document.getElementById('landingEmail').value.trim();
+        if(!email.includes('@')) return showToast('Please enter a valid email address', 'warning');
+        saveAuth({email, name: email.split('@')[0]});
+        showToast(`Welcome to Popcorn Felix! 🍿`);
+        navigate('#packages');
+      };
+      
+      document.getElementById('landingSignInBtn').addEventListener('click', e => { e.preventDefault(); handleAuth(); });
+      document.getElementById('landingGetStarted').addEventListener('click', handleAuth);
+    }
+    
+    function renderPackages() {
+      if (!requireAuth()) return;
+      document.getElementById('mainNavbar').style.display = 'flex';
+      document.body.style.paddingTop = '70px';
+      
+      document.getElementById('appView').innerHTML = `
+        <div class="container py-5">
+          <h2 class="section-title mb-4">Choose the plan that's right for you</h2>
+          <p class="text-secondary mb-4">Watch all you want. Ad-free.</p>
+          <div class="row g-4 mt-3">
+            ${plans.map(p => `
+              <div class="col-md-4">
+                <div class="plan-card text-center h-100">
+                  <h3 class="fw-bold mb-3">${p.name}</h3>
+                  <div class="plan-price mb-3">₹${p.price}<small class="fs-6 text-secondary">/month</small></div>
+                  <ul class="list-unstyled text-start mb-4">
+                    ${p.features.map(f => `<li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i>${f}</li>`).join('')}
+                  </ul>
+                  <button class="btn-netflix w-100 mt-auto" data-plan="${p.name}" data-price="${p.price}">
+                    ${planCart?.plan === p.name ? '✓ Selected' : 'Choose Plan'}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-secondary mt-4 text-center">HD and Ultra HD availability subject to your internet service and device capabilities.</p>
+        </div>`;
+      
+      document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => { 
+        const plan = b.dataset.plan, price = +b.dataset.price; 
+        savePlanCart({plan, price}); 
+        document.getElementById('selectedPlanName').textContent = plan; 
+        new bootstrap.Modal('#planConfirmModal').show(); 
+        updateCartUI(); 
+      }));
+    }
+    
+    function renderHome() {
+      if (!requireAuth()) return;
+      document.getElementById('mainNavbar').style.display = 'flex';
+      document.body.style.paddingTop = '70px';
+      
+      const filtered = seriesCatalog.filter(s => s.title.toLowerCase().includes(searchTerm.toLowerCase()));
+      const hero = seriesCatalog[0], hasSub = !!planCart;
+      
+      document.getElementById('appView').innerHTML = `
+        <div class="hero-featured" style="background-image:url('${hero.poster}');">
+          <div class="hero-gradient"></div>
+          <div class="hero-info">
+            <h1 class="hero-title">${hero.title}</h1>
+            <p class="hero-desc d-none d-md-block">${hero.desc}</p>
+            <div class="hero-buttons">
+              <button class="btn-play" data-trailer-hero="${hero.id}"><i class="bi bi-play-fill me-2"></i>Play</button>
+              ${hasSub ? 
+                `<a href="https://t.me/+zddgK10_55owNDQ1" target="_blank" class="btn-more text-decoration-none"><i class="bi bi-info-circle me-2"></i>More Info</a>` : 
+                `<button class="btn-more" data-movie-hero="${hero.id}" ${isInMovieCart(hero.id)?'disabled':''}><i class="bi bi-cart-plus me-2"></i>${isInMovieCart(hero.id)?'In Cart':`Rent ₹${hero.price}`}</button>`
+              }
+            </div>
+          </div>
+        </div>
+        
+        <div class="container-fluid px-4">
+          <div class="series-row">
+            <h3 class="section-title">Trending Now</h3>
+            <div class="scroll-row" id="seriesScrollRow"></div>
+          </div>
+          <div class="series-row">
+            <h3 class="section-title">Popular on Popcorn Felix</h3>
+            <div class="scroll-row" id="seriesScrollRow2"></div>
+          </div>
+        </div>`;
+      
+      const renderRow = (rowId, items) => {
+        const row = document.getElementById(rowId);
+        if (!row) return;
+        items.forEach(s => {
+          const inCart = isInMovieCart(s.id);
+          const actionBtn = hasSub ? 
+            `<a href="https://t.me/+zddgK10_55owNDQ1" target="_blank" class="action-btn watch-now-btn"><i class="bi bi-play-circle me-1"></i>Watch Now</a>` : 
+            `<button class="action-btn add-movie-cart-btn ${inCart?'in-cart':''}" data-movie-id="${s.id}" data-movie-title="${s.title}" data-movie-price="${s.price}" ${inCart?'disabled':''}><i class="bi bi-cart-plus me-1"></i>${inCart?'In Cart':`Rent ₹${s.price}`}</button>`;
+          
+          const card = document.createElement('div'); 
+          card.className = 'series-card';
+          card.innerHTML = `
+            <div class="position-relative">
+              <img src="${s.poster}" class="series-poster" alt="${s.title}" loading="lazy" onerror="this.src='https://placehold.co/300x450/1a1a1a/E50914?text=${s.title.replace(/ /g,'+')}'">
+              <div class="list-toggle" data-id="${s.id}">${myList.includes(s.id)?'❤️':'🤍'}</div>
+              <div class="card-overlay">
+                <button class="watch-trailer-btn" data-trailer="${s.id}"><i class="bi bi-play-fill me-1"></i>Trailer</button>
+                ${actionBtn}
+              </div>
+            </div>`;
+          row.appendChild(card);
+        });
+      };
+      
+      renderRow('seriesScrollRow', filtered);
+      renderRow('seriesScrollRow2', [...filtered].reverse());
+      
+      document.querySelector('[data-trailer-hero]')?.addEventListener('click', e => navigate(`#trailer-${e.target.dataset.trailerHero}`));
+      const heroRent = document.querySelector('[data-movie-hero]');
+      if (heroRent && !hasSub && !isInMovieCart(hero.id)) {
+        heroRent.addEventListener('click', () => { 
+          movieCart.push({id: hero.id, title: hero.title, price: hero.price}); 
+          saveMovieCart(movieCart); updateCartUI(); 
+          showToast(`🎬 "${hero.title}" added to cart`); 
+          renderHome(); 
+        });
+      }
+      
+      document.querySelectorAll('.watch-trailer-btn').forEach(b => b.addEventListener('click', e => { 
+        e.stopPropagation(); 
+        navigate(`#trailer-${b.dataset.trailer}`); 
+      }));
+      
+      if (!hasSub) {
+        document.querySelectorAll('.add-movie-cart-btn').forEach(b => b.addEventListener('click', e => { 
+          e.stopPropagation(); 
+          const id = +b.dataset.movieId, title = b.dataset.movieTitle, price = +b.dataset.moviePrice; 
+          if(!isInMovieCart(id)){ 
+            movieCart.push({id, title, price}); 
+            saveMovieCart(movieCart); updateCartUI(); 
+            showToast(`🛒 "${title}" added to cart`); 
+            renderHome(); 
+          } 
+        }));
+      }
+      
+      document.querySelectorAll('.list-toggle').forEach(t => t.addEventListener('click', e => { 
+        e.stopPropagation(); 
+        const id = +t.dataset.id; 
+        myList.includes(id) ? myList = myList.filter(i => i !== id) : myList.push(id); 
+        saveMyList(myList); 
+        t.textContent = myList.includes(id) ? '❤️' : '🤍'; 
+        showToast(myList.includes(id) ? 'Added to My List' : 'Removed from My List'); 
+      }));
+      
+      document.getElementById('searchInput').value = searchTerm;
+    }
+    
+    function renderTrailer(id) {
+      document.getElementById('mainNavbar').style.display = 'flex';
+      document.body.style.paddingTop = '70px';
+      
+      const currentIndex = seriesCatalog.findIndex(s => s.id === id);
+      const series = seriesCatalog[currentIndex] || seriesCatalog[0];
+      const hasSub = !!planCart, inCart = isInMovieCart(series.id);
+      const prevId = currentIndex > 0 ? seriesCatalog[currentIndex-1].id : null;
+      const nextId = currentIndex < seriesCatalog.length-1 ? seriesCatalog[currentIndex+1].id : null;
+      
+      document.getElementById('appView').innerHTML = `
+        <div class="trailer-wrapper">
+          <a href="#home" class="back-link"><i class="bi bi-arrow-left me-2"></i>Back to Browse</a>
+          <h1 class="display-4 fw-bold mb-4">${series.title}</h1>
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube.com/embed/${series.trailerId}?autoplay=1&mute=1&controls=1&rel=0" allowfullscreen></iframe>
+          </div>
+          
+          <div class="mt-4 d-flex justify-content-between align-items-center">
+            <div>
+              ${hasSub ? 
+                `<a href="https://t.me/+zddgK10_55owNDQ1" target="_blank" class="btn-netflix px-5 text-decoration-none"><i class="bi bi-play-fill me-2"></i>Watch Now</a>` : 
+                `<button class="btn-netflix px-5" id="trailerRentBtn" ${inCart?'disabled':''}><i class="bi bi-cart-plus me-2"></i>${inCart?'In Cart':`Rent ₹${series.price}`}</button>`
+              }
+              <a href="https://t.me/+zddgK10_55owNDQ1" target="_blank" class="btn btn-outline-danger ms-3 px-4 rounded-pill">
+                <i class="bi bi-telegram me-2"></i>Watch More
+              </a>
+            </div>
+            <div class="trailer-nav">
+              ${prevId ? `<button class="btn btn-outline-light" id="prevTrailerBtn" data-id="${prevId}"><i class="bi bi-chevron-left"></i> Prev</button>` : ''}
+              ${nextId ? `<button class="btn btn-outline-light" id="nextTrailerBtn" data-id="${nextId}">Next <i class="bi bi-chevron-right"></i></button>` : ''}
+            </div>
+          </div>
+        </div>`;
+      
+      if (!hasSub && !inCart) {
+        document.getElementById('trailerRentBtn')?.addEventListener('click', () => { 
+          movieCart.push({id: series.id, title: series.title, price: series.price}); 
+          saveMovieCart(movieCart); updateCartUI(); 
+          showToast(`🎬 "${series.title}" added to cart`); 
+          renderTrailer(series.id); 
+        });
+      }
+      if (prevId) document.getElementById('prevTrailerBtn').addEventListener('click', () => renderTrailer(prevId));
+      if (nextId) document.getElementById('nextTrailerBtn').addEventListener('click', () => renderTrailer(nextId));
+    }
+    
+    function updateActiveNav() { 
+      const hash = window.location.hash.slice(1) || 'login';
+      const page = hash.startsWith('trailer-') ? 'home' : hash;
+      document.querySelectorAll('.nav-link').forEach(l => { 
+        l.classList.remove('active'); 
+        if (l.dataset.nav === page || (page === 'home' && l.dataset.nav === 'home')) l.classList.add('active'); 
+      }); 
+    }
+    
+    function renderView() { 
+      const hash = window.location.hash.slice(1) || 'login'; 
+      let page = hash.startsWith('trailer-') ? 'trailer' : hash; 
+      if (page === 'login') { renderLanding(); updateCartUI(); return; } 
+      if (!currentUser) { navigate('#login'); return; } 
+      updateActiveNav(); updateCartUI(); 
+      if (page === 'packages') renderPackages(); 
+      else if (page === 'home' || page === 'series' || page === 'movies') renderHome(); 
+      else if (page === 'trailer') renderTrailer(+hash.split('-')[1]); 
+      else navigate('#home'); 
+    }
+    
+    window.addEventListener('hashchange', renderView);
+    window.addEventListener('load', ()=>{
+      const cartOffcanvas = new bootstrap.Offcanvas('#cartOffcanvas');
+      document.getElementById('cartToggle').addEventListener('click', ()=> cartOffcanvas.show());
+      document.getElementById('confirmCheckoutBtn').addEventListener('click', ()=>{ 
+        if(!planCart && !movieCart.length) return showToast('Your cart is empty', 'warning'); 
+        savePlanCart(null); movieCart = []; saveMovieCart([]); updateCartUI(); cartOffcanvas.hide(); 
+        showToast('✅ Order confirmed! Happy streaming! 🍿'); navigate('#home'); 
+      });
+      document.getElementById('goToCartFromModal')?.addEventListener('click', ()=>{ 
+        bootstrap.Modal.getInstance('#planConfirmModal').hide(); cartOffcanvas.show(); 
+      });
+      document.getElementById('searchInput').addEventListener('input', e => { 
+        searchTerm = e.target.value; 
+        if (window.location.hash === '#home') renderHome(); 
+      });
+      document.querySelectorAll('[data-nav]').forEach(l => l.addEventListener('click', e => { 
+        e.preventDefault(); navigate(`#${l.dataset.nav}`); 
+      }));
+      renderView();
+      if (!currentUser && window.location.hash !== '#login') navigate('#login');
+    });
+  })();
+</script>
+</body>
+</html>
